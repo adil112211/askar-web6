@@ -1,0 +1,447 @@
+/*
+ * Stylesheet for the New Logistic Solutions website
+ *
+ * This file defines a modern, responsive and clean layout inspired by the
+ * reference site (railship.ru). It uses CSS variables for colours and makes
+ * heavy use of Flexbox and CSS Grid to organise content. Animations on
+ * hover provide subtle feedback without being distracting. Sections are
+ * separated by generous white‑space to aid readability and give the
+ * impression of a spacious, contemporary design. The CSS is shared across
+ * all language variants of the site so that only the textual content needs
+ * to be translated.
+ */
+
+/* Colour palette */
+:root {
+  --primary-colour: #0055a5;      /* strong blue used for accents */
+  --secondary-colour: #007bff;    /* lighter blue for highlights */
+  --accent-colour: #00aaff;       /* bright accent for buttons */
+  --text-colour: #2b2b2b;         /* dark grey for primary text */
+  --muted-text-colour: #555555;   /* medium grey for secondary text */
+  --background-colour: #f7f9fc;   /* very light grey background */
+  --white: #ffffff;
+}
+
+/* Global resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--background-colour);
+  color: var(--text-colour);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: var(--primary-colour);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--secondary-colour);
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary-colour);
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.languages a {
+  margin-right: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.languages a.active {
+  color: var(--secondary-colour);
+  text-decoration: underline;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  margin-left: 20px;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary-colour);
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65));
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+/* Call to action buttons */
+.btn {
+  display: inline-block;
+  background: var(--accent-colour);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--secondary-colour);
+}
+
+/* Services section */
+.services {
+  padding: 60px 40px;
+  background: var(--background-colour);
+}
+
+.services-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--primary-colour);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.service-icon {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef4fb;
+}
+
+.service-icon img {
+  max-width: 80px;
+  max-height: 80px;
+}
+
+.service-content {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-content h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: var(--primary-colour);
+}
+
+.service-content p {
+  font-size: 14px;
+  color: var(--muted-text-colour);
+  flex-grow: 1;
+}
+
+/* Advantages section */
+.advantages {
+  padding: 60px 40px;
+  background: var(--primary-colour);
+  color: var(--white);
+}
+
+.advantages-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.advantage {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  min-height: 120px;
+}
+
+.advantage img {
+  width: 50px;
+  height: 50px;
+  margin-right: 15px;
+}
+
+.advantage h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.advantage p {
+  font-size: 14px;
+  color: #e0e5f1;
+}
+
+/* About / Info sections */
+.about {
+  padding: 60px 40px;
+  background: var(--background-colour);
+}
+
+.about-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--primary-colour);
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 16px;
+  color: var(--muted-text-colour);
+}
+
+.about-content h3 {
+  font-size: 24px;
+  margin-top: 20px;
+  color: var(--primary-colour);
+}
+
+.about-content ul {
+  margin-top: 10px;
+  margin-left: 20px;
+  list-style: disc;
+}
+
+.about-content li {
+  margin-bottom: 8px;
+}
+
+/* Service page specifics */
+.service-hero {
+  position: relative;
+  padding: 80px 20px;
+  text-align: center;
+  color: var(--white);
+  background-size: cover;
+  background-position: center;
+}
+
+.service-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7));
+  z-index: 0;
+}
+
+.service-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.service-hero h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.service-hero p {
+  font-size: 18px;
+}
+
+.service-details {
+  padding: 40px 40px;
+  background: var(--background-colour);
+}
+
+.service-details h2 {
+  font-size: 28px;
+  color: var(--primary-colour);
+  margin-bottom: 20px;
+}
+
+.service-details p {
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: var(--muted-text-colour);
+}
+
+.service-details ul {
+  margin-left: 20px;
+  list-style: disc;
+  color: var(--muted-text-colour);
+}
+
+.service-details li {
+  margin-bottom: 8px;
+}
+
+/* Contacts section */
+.contacts {
+  padding: 60px 40px;
+  background: var(--background-colour);
+}
+
+.contacts-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--primary-colour);
+}
+
+.contact-info {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--muted-text-colour);
+}
+
+.contact-info span {
+  font-weight: 600;
+  color: var(--primary-colour);
+}
+
+/* Footer */
+.footer {
+  padding: 40px 40px;
+  background: #022b5b;
+  color: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.footer a {
+  color: var(--white);
+  margin-bottom: 5px;
+  display: block;
+  font-size: 14px;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.footer a:hover {
+  opacity: 1;
+}
+
+.footer .column {
+  flex: 1 1 200px;
+}
